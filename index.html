@@ -31,7 +31,7 @@
       width: 100%;
       max-width: 420px;
       margin: 0 auto;
-      background: rgba(15, 23, 42, 0.85);
+      background: rgba(15, 23, 42, 0.86);
       border: 2px solid rgba(255, 255, 255, 0.35);
       border-radius: 24px;
       padding: 24px 18px;
@@ -171,6 +171,7 @@
     }
 
     .link-btn {
+      width: 100%;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -181,6 +182,8 @@
       padding: 14px 16px;
       border-radius: 14px;
       border: 1px solid rgba(255, 255, 255, 0.3);
+      cursor: pointer;
+      text-align: left;
     }
 
     .color-1 { background: linear-gradient(135deg, #ff0844, #ff6b6b); }
@@ -188,6 +191,49 @@
     .color-3 { background: linear-gradient(135deg, #f7971e, #ffd200); color: #111827; }
     .color-4 { background: linear-gradient(135deg, #11998e, #38ef7d); color: #090d16; }
     .color-5 { background: linear-gradient(135deg, #8e2de2, #4a00e0); }
+
+    .detail-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: left;
+      margin-top: 10px;
+      margin-bottom: 16px;
+      line-height: 1.6;
+      font-size: 14px;
+      color: #f1f5f9;
+    }
+
+    .detail-box p + p {
+      margin-top: 8px;
+    }
+
+    .external-btn {
+      display: inline-block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: linear-gradient(90deg, #00f5d4, #00c6ff);
+      color: #090d16;
+      font-weight: 800;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .btn-back {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
 
     .btn-logout {
       margin-top: 18px;
@@ -244,7 +290,7 @@
       <div class="school-icon-inner">🎓</div>
     </div>
     <h1>mahanama school web cite wolcome</h1>
-    <div class="creator">creyet by sadaru samarasinha 10 - d</div>
+    <div class="creator">sadaru samarasinha 10 - D</div>
     <br />
     <div class="signed-user" id="signedUserBadge">Signed in</div>
 
@@ -253,19 +299,84 @@
     <button type="button" class="btn-logout" id="signOutBtn">Sign Out</button>
   </div>
 
+  <div class="card hidden" id="detailCard">
+    <div class="school-icon">
+      <div class="school-icon-inner" id="detailIcon">📌</div>
+    </div>
+    <h1 id="detailTitle">Section Title</h1>
+    <div class="creator">sadaru samarasinha 10 - D</div>
+
+    <div class="detail-box" id="detailBody"></div>
+
+    <a id="detailExternalLink" class="external-btn hidden" href="#" target="_blank" rel="noopener noreferrer">
+      External Link එක Open කරන්න ➜
+    </a>
+
+    <button type="button" class="btn-back" id="backToMainBtn">← ආපසු Links වලට යන්න</button>
+  </div>
+
   <script>
-    const myLinks = [
-      { title: "🏫 School Website / Notices", url: "https://example.com" },
-      { title: "📺 YouTube Channel", url: "https://youtube.com" },
-      { title: "📘 Facebook Page", url: "https://facebook.com" },
-      { title: "💬 WhatsApp Contact", url: "https://wa.me/94700000000" },
-      { title: "🎨 Creative Designs / Studio", url: "https://example.com" }
+    const pagesData = [
+      {
+        id: "school",
+        title: "🏫 School Website / Notices",
+        icon: "🏫",
+        description: [
+          "මහානාම විද්‍යාලයීය ශිෂ්‍ය තොරතුරු, නිවේදන සහ පන්ති කටයුතු සඳහා වෙන් වූ අංශය.",
+          "Grade 10 - D වෙතින් සකස් කරන ලද ඩිජිටල් පිටුව."
+        ],
+        externalLabel: "YouTube Channel එක බලන්න ➜",
+        externalUrl: "https://youtube.com/@mahanamacollege6447?si=Tqq8FTZ3rH6cbv8O"
+      },
+      {
+        id: "youtube",
+        title: "📺 YouTube Channel",
+        icon: "📺",
+        description: [
+          "මහානාම විද්‍යාලයීය YouTube channel එකට මෙතනින් පිවිසෙන්න.",
+          "අලුත් videos සහ updates බලන්න!"
+        ],
+        externalLabel: "YouTube Channel එකට යන්න ➜",
+        externalUrl: "https://youtube.com/@mahanamacollege6447?si=Tqq8FTZ3rH6cbv8O"
+      },
+      {
+        id: "facebook",
+        title: "📘 Facebook Page",
+        icon: "📘",
+        description: [
+          "අලුත් updates, photos සහ notices සඳහා Facebook page එක සමඟ සම්බන්ධ වෙන්න."
+        ],
+        externalLabel: "Facebook Page එකට යන්න ➜",
+        externalUrl: "https://www.facebook.com/mahanamians"
+      },
+      {
+        id: "whatsapp",
+        title: "💬 WhatsApp Channel",
+        icon: "💬",
+        description: [
+          "අපගේ WhatsApp Channel එකට join වෙලා අලුත් පණිවිඩ ලබාගන්න."
+        ],
+        externalLabel: "WhatsApp Channel එක Open කරන්න ➜",
+        externalUrl: "https://whatsapp.com/channel/0029Vb8oIjvGE56o4fSVvj2V"
+      },
+      {
+        id: "studio",
+        title: "🎨 Creative Designs / Studio",
+        icon: "🎨",
+        description: [
+          "Thumbnails, posters, logos, photo edits සහ digital designs සේවාවන්.",
+          "sadaru samarasinha 10 - D"
+        ],
+        externalLabel: "Facebook Page එක බලන්න ➜",
+        externalUrl: "https://www.facebook.com/mahanamians"
+      }
     ];
 
     const buttonColors = ["color-1", "color-2", "color-3", "color-4", "color-5"];
 
     const loginCard = document.getElementById("loginCard");
     const mainCard = document.getElementById("mainCard");
+    const detailCard = document.getElementById("detailCard");
     const loginForm = document.getElementById("googleLoginForm");
     const emailInput = document.getElementById("googleEmail");
     const nameInput = document.getElementById("googleName");
@@ -274,37 +385,73 @@
     const linksContainer = document.getElementById("linksContainer");
     const signOutBtn = document.getElementById("signOutBtn");
 
+    const detailIcon = document.getElementById("detailIcon");
+    const detailTitle = document.getElementById("detailTitle");
+    const detailBody = document.getElementById("detailBody");
+    const detailExternalLink = document.getElementById("detailExternalLink");
+    const backToMainBtn = document.getElementById("backToMainBtn");
+
+    function openDetailPage(page) {
+      detailIcon.textContent = page.icon;
+      detailTitle.textContent = page.title;
+      detailBody.innerHTML = "";
+
+      page.description.forEach((line) => {
+        const p = document.createElement("p");
+        p.textContent = line;
+        detailBody.appendChild(p);
+      });
+
+      if (page.externalUrl) {
+        detailExternalLink.textContent = page.externalLabel || "Open Link ➜";
+        detailExternalLink.href = page.externalUrl;
+        detailExternalLink.classList.remove("hidden");
+      } else {
+        detailExternalLink.classList.add("hidden");
+      }
+
+      mainCard.classList.add("hidden");
+      loginCard.classList.add("hidden");
+      detailCard.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
     function renderLinks() {
       linksContainer.innerHTML = "";
-      myLinks.forEach((item, index) => {
-        const a = document.createElement("a");
+      pagesData.forEach((page, index) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
         const colorClass = buttonColors[index % buttonColors.length];
-        a.className = "link-btn " + colorClass;
-        a.href = item.url;
-        a.target = "_blank";
-        a.rel = "noopener noreferrer";
+        btn.className = "link-btn " + colorClass;
 
         const titleSpan = document.createElement("span");
-        titleSpan.textContent = item.title;
+        titleSpan.textContent = page.title;
 
         const arrowSpan = document.createElement("span");
         arrowSpan.textContent = "➜";
 
-        a.appendChild(titleSpan);
-        a.appendChild(arrowSpan);
-        linksContainer.appendChild(a);
+        btn.appendChild(titleSpan);
+        btn.appendChild(arrowSpan);
+
+        btn.addEventListener("click", function () {
+          openDetailPage(page);
+        });
+
+        linksContainer.appendChild(btn);
       });
     }
 
     function showMainScreen(userLabel) {
       signedUserBadge.textContent = "Google: " + userLabel;
       loginCard.classList.add("hidden");
+      detailCard.classList.add("hidden");
       mainCard.classList.remove("hidden");
       renderLinks();
     }
 
     function showLoginScreen() {
       mainCard.classList.add("hidden");
+      detailCard.classList.add("hidden");
       loginCard.classList.remove("hidden");
     }
 
@@ -329,6 +476,12 @@
       const label = displayName ? `${displayName} (${email})` : email;
       localStorage.setItem("demo_google_user", label);
       showMainScreen(label);
+    });
+
+    backToMainBtn.addEventListener("click", function () {
+      detailCard.classList.add("hidden");
+      mainCard.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
     signOutBtn.addEventListener("click", function () {
