@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>mahanama school web cite wolcome</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(-45deg, #ff3cac, #784ba0, #2b86c5, #00f5d4, #ff9a00);
+      background-size: 400% 400%;
+      animation: rainbowBg 12s ease infinite;
+      color: #ffffff;
+      padding: 28px 16px;
+    }
+
+    @keyframes rainbowBg {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      margin: 0 auto;
+      background: rgba(15, 23, 42, 0.85);
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-radius: 24px;
+      padding: 24px 18px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .google-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      color: #111827;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .g-circle {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #4285f4;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .school-icon {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ffe600, #ff0080, #00f5d4);
+      padding: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .school-icon-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+    }
+
+    h1 {
+      font-size: 21px;
+      font-weight: 800;
+      line-height: 1.35;
+      margin-bottom: 8px;
+      color: #fde047;
+    }
+
+    .creator {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #090d16;
+      background: linear-gradient(90deg, #00f5d4, #ffe600, #ff6bcb);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .sub-text {
+      font-size: 13px;
+      color: #e2e8f0;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    .form-group {
+      text-align: left;
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #fde047;
+      margin-bottom: 5px;
+    }
+
+    input {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(255, 255, 255, 0.3);
+      background: rgba(15, 23, 42, 0.95);
+      color: #ffffff;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(90deg, #ff0080, #ff8c00, #00f5d4);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    .signed-user {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #fef08a;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .link-btn {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-decoration: none;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .color-1 { background: linear-gradient(135deg, #ff0844, #ff6b6b); }
+    .color-2 { background: linear-gradient(135deg, #00c6ff, #0072ff); }
+    .color-3 { background: linear-gradient(135deg, #f7971e, #ffd200); color: #111827; }
+    .color-4 { background: linear-gradient(135deg, #11998e, #38ef7d); color: #090d16; }
+    .color-5 { background: linear-gradient(135deg, #8e2de2, #4a00e0); }
+
+    .btn-logout {
+      margin-top: 18px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #ffffff;
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .error-msg {
+      color: #fecaca;
+      font-size: 12px;
+      text-align: left;
+      margin-top: 4px;
+      min-height: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="loginCard">
+    <div class="google-badge">
+      <span class="g-circle">G</span>
+      <span>Sign in with Google</span>
+    </div>
+    <h1>Google Account එකෙන් Sign In වෙන්න</h1>
+    <p class="sub-text">
+      ඇතුළු වීමට ඔයාගේ Google email එක ඇතුළත් කර Continue ඔබන්න.
+    </p>
+
+    <form id="googleLoginForm">
+      <div class="form-group">
+        <label for="googleEmail">Google Email</label>
+        <input type="email" id="googleEmail" placeholder="example@gmail.com" required />
+      </div>
+      <div class="form-group">
+        <label for="googleName">Display Name (Optional)</label>
+        <input type="text" id="googleName" placeholder="ඔයාගේ නම" />
+      </div>
+      <div class="error-msg" id="loginError"></div>
+      <button type="submit" class="btn-primary">Continue with Google ✨</button>
+    </form>
+  </div>
+
+  <div class="card hidden" id="mainCard">
+    <div class="school-icon">
+      <div class="school-icon-inner">🎓</div>
+    </div>
+    <h1>mahanama school web cite wolcome</h1>
+    <div class="creator">creyet by sadaru samarasinha 10 - d</div>
+    <br />
+    <div class="signed-user" id="signedUserBadge">Signed in</div>
+
+    <div class="links" id="linksContainer"></div>
+
+    <button type="button" class="btn-logout" id="signOutBtn">Sign Out</button>
+  </div>
+
+  <script>
+    const myLinks = [
+      { title: "🏫 School Website / Notices", url: "https://example.com" },
+      { title: "📺 YouTube Channel", url: "https://youtube.com" },
+      { title: "📘 Facebook Page", url: "https://facebook.com" },
+      { title: "💬 WhatsApp Contact", url: "https://wa.me/94700000000" },
+      { title: "🎨 Creative Designs / Studio", url: "https://example.com" }
+    ];
+
+    const buttonColors = ["color-1", "color-2", "color-3", "color-4", "color-5"];
+
+    const loginCard = document.getElementById("loginCard");
+    const mainCard = document.getElementById("mainCard");
+    const loginForm = document.getElementById("googleLoginForm");
+    const emailInput = document.getElementById("googleEmail");
+    const nameInput = document.getElementById("googleName");
+    const loginError = document.getElementById("loginError");
+    const signedUserBadge = document.getElementById("signedUserBadge");
+    const linksContainer = document.getElementById("linksContainer");
+    const signOutBtn = document.getElementById("signOutBtn");
+
+    function renderLinks() {
+      linksContainer.innerHTML = "";
+      myLinks.forEach((item, index) => {
+        const a = document.createElement("a");
+        const colorClass = buttonColors[index % buttonColors.length];
+        a.className = "link-btn " + colorClass;
+        a.href = item.url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+
+        const titleSpan = document.createElement("span");
+        titleSpan.textContent = item.title;
+
+        const arrowSpan = document.createElement("span");
+        arrowSpan.textContent = "➜";
+
+        a.appendChild(titleSpan);
+        a.appendChild(arrowSpan);
+        linksContainer.appendChild(a);
+      });
+    }
+
+    function showMainScreen(userLabel) {
+      signedUserBadge.textContent = "Google: " + userLabel;
+      loginCard.classList.add("hidden");
+      mainCard.classList.remove("hidden");
+      renderLinks();
+    }
+
+    function showLoginScreen() {
+      mainCard.classList.add("hidden");
+      loginCard.classList.remove("hidden");
+    }
+
+    const savedUser = localStorage.getItem("demo_google_user");
+    if (savedUser) {
+      showMainScreen(savedUser);
+    } else {
+      showLoginScreen();
+    }
+
+    loginForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const email = emailInput.value.trim();
+      const displayName = nameInput.value.trim();
+
+      if (!email || !email.includes("@")) {
+        loginError.textContent = "කරුණාකර වලංගු Google email එකක් ඇතුළත් කරන්න.";
+        return;
+      }
+
+      loginError.textContent = "";
+      const label = displayName ? `${displayName} (${email})` : email;
+      localStorage.setItem("demo_google_user", label);
+      showMainScreen(label);
+    });
+
+    signOutBtn.addEventListener("click", function () {
+      localStorage.removeItem("demo_google_user");
+      emailInput.value = "";
+      nameInput.value = "";
+      showLoginScreen();
+    });
+  </script>
+</body>
+</html>
